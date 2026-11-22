@@ -56,6 +56,29 @@ function photoFor(values: SiteValues, ownerFields: string[], service: Service): 
  * photograph, description, who it is good for, its real length, its price and its own Book button.
  * Phones and tablets: every session as its own card, one after another — nothing hidden.
  */
+/** Lower-case words without accents or punctuation: "Mobility & Movement" → "mobility movement". */
+const words = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+/**
+ * The session the owner's words point at: a session with exactly that name, else the first whose
+ * name has a word starting with those words ("Mat" finds "Private Mat Session", never "Format" or
+ * "Information"; "Introduct" finds "Introductory Session"). Undefined when none — that answer is hidden.
+ */
+function sessionNamed(list: readonly Service[], match: string): Service | undefined {
+  const want = words(match);
+  if (!want) return undefined;
+  const exact = list.find((s) => words(s.name) === want);
+  if (exact) return exact;
+  const startOfWord = new RegExp(`(^| )${want.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+  return list.find((s) => startOfWord.test(words(s.name)));
+}
+
 export function Sessions({ values, ownerFields, services, business, onRetry, onBook }: SessionsProps) {
   const wide = useMedia('(min-width: 1080px)');
   const list = useMemo(() => (services.status === 'ready' ? indexOrder(services.data) : []), [services]);
@@ -68,8 +91,7 @@ export function Sessions({ values, ownerFields, services, business, onRetry, onB
     () =>
       values['sessions.paths']
         .map((p) => {
-          const words = p.match.trim().toLowerCase();
-          const service = words ? list.find((s) => s.name.toLowerCase().includes(words)) : undefined;
+          const service = sessionNamed(list, p.match);
           return service ? { label: p.label, service } : null;
         })
         .filter((p): p is { label: string; service: Service } => p !== null),

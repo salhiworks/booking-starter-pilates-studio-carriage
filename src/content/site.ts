@@ -174,7 +174,7 @@ export const siteContent = defineSiteContent({
           type: 'list',
           id: 'sessions.paths',
           label: 'Where to start',
-          help: 'Up to five answers to “Where are you starting from?”. Each points to the first session whose name contains the words you give (for example “Introduct” or “Mat”); an answer whose words match no session is hidden.',
+          help: 'Up to five answers to “Where are you starting from?”. Each points to the session with exactly that name, or else the first whose name has a word starting with the words you give (for example “Introduct” or “Mat” — never the middle of a word, so “Mat” does not find “Format”); an answer whose words match no session is hidden.',
           itemLabel: 'Answer',
           maxItems: 5,
           fields: [
