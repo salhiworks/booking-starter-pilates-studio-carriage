@@ -4,7 +4,7 @@ A one-page booking website for an independent Pilates instructor who teaches one
 **Long Room Pilates** (a fictional one-room, one-instructor private studio in Tucson: an introductory
 session, private reformer, private mat, mobility & movement and technique sessions — one client at a
 time) for the owner to make their own. Its identity lives in `src/site.config.ts`; `CUSTOMIZE.md` is
-the prompt that personalizes it. Built around **@profitstudio/booking-engine** **2.0.0-beta.4**
+the prompt that personalizes it. Built around **@profitstudio/booking-engine** **2.0.0**
 (pinned; lock in `booking-engine.lock.json`). The engine owns booking; this project owns the public
 design.
 
