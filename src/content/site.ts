@@ -40,9 +40,9 @@ export const siteContent = defineSiteContent({
           type: 'text',
           id: 'brand.wordmark',
           label: 'Name mark',
-          help: 'The name in the header and, set along the rail, in the footer. One to three short words read best.',
+          help: 'The name in the header and, set along the rail, in the footer. Up to 40 characters, so your full name fits.',
           default: 'Long Room',
-          maxLength: 24,
+          maxLength: 40,
           required: true,
         },
         {
